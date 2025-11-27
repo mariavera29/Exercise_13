@@ -1,0 +1,98 @@
+/* -------------------- Estilos Base y Fondo -------------------- */
+body {
+    font-family: sans-serif;
+    background-color: #1a1a1a; /* Fondo muy oscuro */
+    color: #f0f0f0; /* Texto claro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.faq-container {
+    width: 100%;
+    max-width: 700px;
+}
+
+/* -------------------- Títulos -------------------- */
+.faq-title {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin-bottom: 0.2em;
+}
+
+.faq-subtitle {
+    font-size: 1.1em;
+    color: #aaa;
+    margin-bottom: 1.5em;
+}
+
+/* -------------------- Estilos del Acordeón -------------------- */
+.accordion-item {
+    margin-bottom: 10px;
+    border-radius: 8px;
+    overflow: hidden; /* Asegura que el contenido oculto no se vea */
+}
+
+.accordion-header {
+    background-color: #000000; /* Fondo del encabezado negro puro */
+    color: #f0f0f0;
+    width: 100%;
+    padding: 18px 25px;
+    border: none;
+    text-align: left;
+    font-size: 1em;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s;
+    border-radius: 8px; /* Borde redondeado */
+}
+
+.accordion-header:hover {
+    background-color: #111111; /* Un poco más claro al pasar el mouse */
+}
+
+/* -------------------- Ícono (V) -------------------- */
+.icon {
+    font-size: 1.2em;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+}
+
+/* Estado Activo: Cambia el color de fondo y rota el ícono */
+.accordion-header.active {
+    background-color: #000000; /* Mantiene el negro */
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.accordion-header.active .icon {
+    transform: rotate(180deg); /* Rota el 'V' a una flecha arriba */
+}
+
+/* -------------------- Contenido de la Respuesta -------------------- */
+.accordion-content {
+    background-color: #222222; /* Fondo de la respuesta ligeramente más claro */
+    color: #cccccc;
+    max-height: 0; /* Oculto por defecto */
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out;
+}
+
+.accordion-content p {
+    padding: 0 25px; /* Padding vertical inicial es 0 */
+    margin: 0;
+}
+
+/* Estado Abierto: Hace el contenido visible y añade padding */
+.accordion-content.open {
+    max-height: 500px; /* Suficientemente grande para cualquier contenido */
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
